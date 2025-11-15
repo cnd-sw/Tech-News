@@ -46,32 +46,20 @@ A modern, beautiful web application that aggregates technology news from various
    cd ..
    ```
 
-3. **Set up your NewsAPI key:**
-   
-   - Get a free API key from [https://newsapi.org](https://newsapi.org)
-   - Create a `.env` file in the root directory:
-     ```bash
-     cp .env.example .env
-     ```
-   - Open `.env` and add your API key:
-     ```
-     PORT=5001
-     NEWS_API_KEY=your_actual_api_key_here
-     ```
 
 ### Running the Application
 
-**Development mode (runs both frontend and backend):**
+**both frontend and backend:**
 ```bash
 npm run dev
 ```
 
 Or run separately:
 ```bash
-# Terminal 1 - Backend server
+# Terminal 1 - backend server
 npm run server
 
-# Terminal 2 - Frontend
+# Terminal 2 - frontend
 npm run client
 ```
 
@@ -86,30 +74,30 @@ npm run client
 npm run build
 ```
 
-This will create an optimized production build in the `client/dist` directory.
+this will create an optimized production build in the `client/dist` directory.
 
 ## API Endpoints
 
 - `GET /api/news` - Get tech news by category
-  - Query params: `category` (technology, science, business), `page`, `search`
+  - query params: `category` (technology, science, business), `page`, `search`
   
 - `GET /api/news/tech` - Get curated tech news from multiple sources
-  - Query params: `page`
+  - query params: `page`
 
 ## Project Structure
 
 ```
 tech-news-aggregator/
 ├── server/
-│   └── index.js          # Express backend server
+│   └── index.js          # express backend server
 ├── client/
 │   ├── src/
-│   │   ├── components/   # React components
-│   │   ├── App.jsx       # Main app component
-│   │   └── main.jsx      # Entry point
+│   │   ├── components/   # react components
+│   │   ├── App.jsx       # main app component
+│   │   └── main.jsx      # entry point
 │   └── package.json
-├── .env.example          # Environment variables template
-├── package.json          # Root package.json
+├── .env.example          # environment variables template
+├── package.json          # root package.json
 └── README.md
 ```
 
@@ -131,21 +119,6 @@ Search for specific topics like:
 - **Science**: Science and tech innovations
 - **Business Tech**: Technology in business context
 
-## Troubleshooting
-
-### "Please set NEWS_API_KEY" Error
-- Make sure you've created a `.env` file in the root directory
-- Verify your API key is correct
-- Restart the server after adding the API key
-
-### CORS Errors
-- The backend is configured to handle CORS automatically
-- Make sure the frontend proxy is configured correctly in `vite.config.js`
-
-### No News Appearing
-- Check your NewsAPI key is valid and has remaining requests
-- Free tier has rate limits (100 requests/day)
-- Try a different search term or category
 
 ## Future Enhancements
 
