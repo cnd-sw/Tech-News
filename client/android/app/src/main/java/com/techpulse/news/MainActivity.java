@@ -1,0 +1,5 @@
+package com.techpulse.news;
+
+import com.getcapacitor.BridgeActivity;
+
+public class MainActivity extends BridgeActivity {}

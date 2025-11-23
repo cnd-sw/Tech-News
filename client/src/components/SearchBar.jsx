@@ -1,47 +1,33 @@
-import { useState } from 'react'
+import React, { useState, useEffect } from 'react'
+import { Search } from 'lucide-react'
 import './SearchBar.css'
 
-function SearchBar({ onSearch, searchQuery }) {
-  const [inputValue, setInputValue] = useState(searchQuery)
+const SearchBar = ({ onSearch, searchQuery }) => {
+  const [input, setInput] = useState(searchQuery)
 
-  const handleSubmit = (e) => {
-    e.preventDefault()
-    onSearch(inputValue)
-  }
+  // Debounce search to avoid too many API calls
+  useEffect(() => {
+    const timer = setTimeout(() => {
+      if (input !== searchQuery) {
+        onSearch(input)
+      }
+    }, 600)
 
-  const handleClear = () => {
-    setInputValue('')
-    onSearch('')
-  }
+    return () => clearTimeout(timer)
+  }, [input, onSearch, searchQuery])
 
   return (
-    <form className="search-bar" onSubmit={handleSubmit}>
-      <div className="search-input-wrapper">
-        <span className="search-icon">🔍</span>
-        <input
-          type="text"
-          className="search-input"
-          placeholder="Search for tech news (e.g., AI, React, cybersecurity)..."
-          value={inputValue}
-          onChange={(e) => setInputValue(e.target.value)}
-        />
-        {inputValue && (
-          <button
-            type="button"
-            className="clear-button"
-            onClick={handleClear}
-            aria-label="Clear search"
-          >
-            ✕
-          </button>
-        )}
-      </div>
-      <button type="submit" className="search-button">
-        Search
-      </button>
-    </form>
+    <div className="search-container">
+      <Search className="search-icon" size={20} />
+      <input
+        type="text"
+        className="search-input"
+        placeholder="Search for topics (e.g., AI, Crypto, Apple)..."
+        value={input}
+        onChange={(e) => setInput(e.target.value)}
+      />
+    </div>
   )
 }
 
 export default SearchBar
-

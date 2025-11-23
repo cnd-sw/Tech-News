@@ -1,13 +1,13 @@
+import React from 'react'
 import './LoadingSpinner.css'
 
-function LoadingSpinner() {
+const LoadingSpinner = () => {
     return (
-        <div className="loading-container">
+        <div className="spinner-container">
             <div className="spinner"></div>
-            <p className="loading-text">Fetching the latest tech news...</p>
+            <p className="loading-text">Curating the latest tech stories...</p>
         </div>
     )
 }
 
 export default LoadingSpinner
-
